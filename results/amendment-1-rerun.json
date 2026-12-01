@@ -1,0 +1,36 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv environment/.venv from environment/uv.lock (Python 3.12.13, numpy 1.26.1, scipy 1.11.3), no new environment build; PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1, PYTHONPYCACHEPREFIX set to an empty directory so no existing .pyc was read, PIP_NO_CACHE_DIR=1, UV_NO_CACHE=1",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPYCACHEPREFIX=/tmp/s017-nopyc-empty PIP_NO_CACHE_DIR=1 UV_NO_CACHE=1 ../projects/study-017/environment/.venv/bin/python -B ../projects/study-017/scripts/rerun_clean.py ../projects/study-017/results/amendment-1",
+  "python3 -B projects/study-017/validate/compare_rerun.py results/amendment-1 results/amendment-1-rerun.json"
+ ],
+ "commands_run_from": "the professor-research root (toolkit/ and projects/ side by side)",
+ "rerun_dir": "results/amendment-1",
+ "rerun_seconds": 3.16,
+ "scope": "4 of 4 methods over 42 of 42 cohort draws (2100 trials each), plus the seed 1234 control (500 trials, 4 methods)",
+ "compared": [
+  "draws.seeds",
+  "draws.rows[*].seed",
+  "draws.rows[*].beta",
+  "draws.rows[*].trials[*][method]",
+  "draws.rows[*].summary[method].{coverage,coverage_se,width,width_se}",
+  "control.summary",
+  "control.beta",
+  "control.trials (results/baseline/per_trial.json)",
+  "endpoint.methods[method].* recomputed by validate/validate_extension.py from the rerun draws",
+  "endpoint.ordering_fraction"
+ ],
+ "numbers_compared": 21691,
+ "excluded_fields": [
+  "timings (progress.jsonl seconds, run seconds)",
+  "baseline.json versions and checks (not rerun outputs)"
+ ],
+ "tolerances": {
+  "all numeric fields": "absolute 1e-09",
+  "strings and verdicts": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

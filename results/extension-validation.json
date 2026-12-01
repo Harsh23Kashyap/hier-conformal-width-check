@@ -1,0 +1,194 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/draws.json": "31755a1205509339563cb9e2124af798aa4972008ceecf23b6e1e09a718c695d",
+  "results/extension/progress.jsonl": "42547a0dc7aa7a83834727ea469715ef16347706ee03ca23a7b1e76d2c9dc54a",
+  "results/extension/endpoint.json": "b39d1fc9943ebc48372900500ee09a8cfb6401db8236679cc84d93dd0b55e784",
+  "results/receipts/analyse_extension.json.gz": "6d7f976c111b2dd93e78c5d2dbb9800b10ab0e07192751a47b0bb12cdcbf54b3"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "draws.json sha256 matches the analysis receipt",
+   "ok": true,
+   "detail": "31755a1205509339 vs receipt 31755a1205509339"
+  },
+  {
+   "name": "seed list is 20001 to 20042 in order",
+   "ok": true,
+   "detail": "42 rows"
+  },
+  {
+   "name": "no development or baseline seed in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seeds unique",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl lists the same seeds in the same order",
+   "ok": true,
+   "detail": "42 lines"
+  },
+  {
+   "name": "n_trial is 50 and every draw holds 50 trials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every trial has exactly the 4 methods with (coverage, width)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "coverage in [0, 1] and width above 0 for all 8400 values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stored per-draw summaries equal per-trial means",
+   "ok": true,
+   "detail": "max abs diff 2.66e-15 over 42 draws by 4 methods by 2 fields"
+  },
+  {
+   "name": "progress.jsonl HCP widths equal recomputed per-draw means",
+   "ok": true,
+   "detail": "max abs diff 1.78e-15 over 42 draws"
+  },
+  {
+   "name": "endpoint R equals 42",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all 32 numeric method fields in endpoint.json match recomputation",
+   "ok": true,
+   "detail": "max abs diff 1.78e-15; corrected sd uses the within-draw variance with divisor n (the stored width_se convention); with divisor n minus 1 the HCP value is 0.3261"
+  },
+  {
+   "name": "4 of 4 method verdicts match the protocol rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary endpoint value, half-width and verdict match",
+   "ok": true,
+   "detail": "recomputed 4.741369 plus or minus 0.106968, supported"
+  },
+  {
+   "name": "mechanism check flags match",
+   "ok": true,
+   "detail": "{\"hcp_pooled_coverage_in_band\": true, \"hcp_width_between_sd_corrected_at_least_0.2\": true}"
+  },
+  {
+   "name": "ordering fraction matches",
+   "ok": true,
+   "detail": "40 of 42 draws, ordering as in BASELINE_FIDELITY.md including Pooling CDFs coverage below 0.8"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap draws 1 and 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: one HCP trial width plus 0.5",
+   "rejected": true
+  },
+  {
+   "name": "score change: one Pooling CDFs trial coverage minus 0.01",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop the last draw",
+   "rejected": true
+  },
+  {
+   "name": "membership change: duplicate draw 3 over draw 4",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace a cohort seed with dev seed 9001",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap HCP and Double Conformal in draw 1",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap Pooling CDFs and Subsampling Once in one trial",
+   "rejected": true
+  },
+  {
+   "name": "hash: any byte change to draws.json",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 4.741369122460732,
+  "primary_ci95_half": 0.10696804155612866,
+  "primary_verdict": "supported",
+  "all": {
+   "R": 42,
+   "methods": {
+    "HCP": {
+     "width_mean": 4.741369122460732,
+     "width_ci95_half": 0.10696804155612866,
+     "width_sd_between_observed": 0.35368986752131953,
+     "width_sd_between_corrected": 0.32669050308415604,
+     "width_sd_between_corrected_n_minus_1": 0.3261162218609357,
+     "width_p025": 4.243925686139066,
+     "width_p975": 5.738989503512709,
+     "coverage_mean": 0.854884025135389,
+     "coverage_ci95_half": 0.003926131736656768,
+     "verdict": "supported"
+    },
+    "Pooling CDFs": {
+     "width_mean": 3.778999615275624,
+     "width_ci95_half": 0.08937877948102446,
+     "width_sd_between_observed": 0.2955309662023962,
+     "width_sd_between_corrected": 0.2726244380033418,
+     "width_sd_between_corrected_n_minus_1": 0.2721368824933727,
+     "width_p025": 3.3910520473337042,
+     "width_p975": 4.482911528219365,
+     "coverage_mean": 0.7604599143163836,
+     "coverage_ci95_half": 0.005311538072638031,
+     "verdict": "supported"
+    },
+    "Double Conformal": {
+     "width_mean": 5.48658458766251,
+     "width_ci95_half": 0.11956389960542109,
+     "width_sd_between_observed": 0.39533807664959386,
+     "width_sd_between_corrected": 0.3621447527873528,
+     "width_sd_between_corrected_n_minus_1": 0.3614355985686615,
+     "width_p025": 5.036376916781471,
+     "width_p975": 6.706582737956851,
+     "coverage_mean": 0.8937019014769587,
+     "coverage_ci95_half": 0.0028208470880467505,
+     "verdict": "supported"
+    },
+    "Subsampling Once": {
+     "width_mean": 4.60308933493813,
+     "width_ci95_half": 0.10218874498303425,
+     "width_sd_between_observed": 0.3378871216993735,
+     "width_sd_between_corrected": 0.2920648314791938,
+     "width_sd_between_corrected_n_minus_1": 0.2910545773330047,
+     "width_p025": 4.157464650182627,
+     "width_p975": 5.625106306831756,
+     "coverage_mean": 0.8165033635367733,
+     "coverage_ci95_half": 0.005499758311576284,
+     "verdict": "inconclusive"
+    }
+   },
+   "ordering_fraction": 0.9523809523809523,
+   "mechanism_check": {
+    "hcp_pooled_coverage_in_band": true,
+    "hcp_width_between_sd_corrected_at_least_0.2": true
+   }
+  }
+ }
+}

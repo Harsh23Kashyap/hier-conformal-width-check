@@ -1,0 +1,97 @@
+{
+ "label": "released-output replay",
+ "seed": 1234,
+ "K0": 10,
+ "K1": 10,
+ "N": 2,
+ "n_trial": 500,
+ "M": 1000,
+ "alpha": 0.2,
+ "beta": [
+  0.35295197356030134,
+  0.5356248317802028
+ ],
+ "summary": {
+  "HCP": {
+   "coverage": 0.8552993518571064,
+   "coverage_se": 0.0034411185650234134,
+   "width": 5.415060536402069,
+   "width_se": 0.048768136783487584
+  },
+  "Pooling CDFs": {
+   "coverage": 0.7657799190648148,
+   "coverage_se": 0.00423730907779042,
+   "width": 4.357754422411929,
+   "width_se": 0.04285984653319132
+  },
+  "Double Conformal": {
+   "coverage": 0.893950317365405,
+   "coverage_se": 0.003068002411433575,
+   "width": 5.748948809139309,
+   "width_se": 0.05272047741328511
+  },
+  "Subsampling Once": {
+   "coverage": 0.8177311914661017,
+   "coverage_se": 0.004815464961831434,
+   "width": 4.821633249745148,
+   "width_se": 0.05641535444012473
+  }
+ },
+ "checks": [
+  {
+   "name": "released HCP",
+   "ok": true,
+   "max_abs_diff": 4.111856502341362e-05
+  },
+  {
+   "name": "table1 coverage HCP",
+   "ok": true,
+   "abs_diff": 0.0009006481428935897
+  },
+  {
+   "name": "released Pooling CDFs",
+   "ok": true,
+   "max_abs_diff": 4.557758807077761e-05
+  },
+  {
+   "name": "table1 coverage Pooling CDFs",
+   "ok": true,
+   "abs_diff": 0.003779919064814785
+  },
+  {
+   "name": "released Double Conformal",
+   "ok": true,
+   "max_abs_diff": 4.968263459503852e-05
+  },
+  {
+   "name": "table1 coverage Double Conformal",
+   "ok": true,
+   "abs_diff": 0.00025031736540492844
+  },
+  {
+   "name": "released Subsampling Once",
+   "ok": true,
+   "max_abs_diff": 3.324974514828938e-05
+  },
+  {
+   "name": "table1 coverage Subsampling Once",
+   "ok": true,
+   "abs_diff": 0.00263119146610169
+  },
+  {
+   "name": "coverage ordering",
+   "ok": true
+  },
+  {
+   "name": "width ordering",
+   "ok": true
+  }
+ ],
+ "all_ok": true,
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "1.26.1",
+  "scipy": "1.11.3"
+ },
+ "seconds": 1.11
+}

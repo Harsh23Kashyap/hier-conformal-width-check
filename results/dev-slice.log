@@ -1,0 +1,35 @@
+{
+ "HCP": {
+  "width_mean": 4.6677721656733695,
+  "width_sd_between": 0.3623023422236394,
+  "width_se_within_mean": 0.13848319142684834,
+  "coverage_mean": 0.8494049807889648,
+  "coverage_sd_between": 0.005200887478369594,
+  "coverage_se_within_mean": 0.011420632595815442
+ },
+ "Pooling CDFs": {
+  "width_mean": 3.7185166767411486,
+  "width_sd_between": 0.3240028029202675,
+  "width_se_within_mean": 0.11934702130928021,
+  "coverage_mean": 0.7532108476358843,
+  "coverage_sd_between": 0.012747440852490488,
+  "coverage_se_within_mean": 0.014672260268186316
+ },
+ "Double Conformal": {
+  "width_mean": 5.537355928117297,
+  "width_sd_between": 0.41291163039038503,
+  "width_se_within_mean": 0.15398853632529536,
+  "coverage_mean": 0.888294253323419,
+  "coverage_sd_between": 0.006552253886372558,
+  "coverage_se_within_mean": 0.010475678132168018
+ },
+ "Subsampling Once": {
+  "width_mean": 4.727881905682825,
+  "width_sd_between": 0.2801937203178919,
+  "width_se_within_mean": 0.17364561790622673,
+  "coverage_mean": 0.8173660163236387,
+  "coverage_sd_between": 0.010837973936683723,
+  "coverage_se_within_mean": 0.015632050683601423
+ }
+}
+[(9001, 5.352, 0.855, [0.52, 0.462]), (9002, 4.407, 0.845, [1.412, 0.922]), (9003, 4.682, 0.848, [1.556, 1.351]), (9004, 4.497, 0.848, [1.558, 1.108]), (9005, 4.573, 0.84, [1.047, 1.358]), (9006, 4.317, 0.85, [1.115, 1.067]), (9007, 4.436, 0.856, [1.267, 0.802]), (9008, 5.078, 0.852, [0.986, 1.586])]

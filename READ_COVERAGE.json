@@ -1,0 +1,57 @@
+{
+  "paper": {
+    "title": "Distribution-free inference with hierarchical data",
+    "version": "arXiv 2306.06342v4 (2 Aug 2025)",
+    "url": "https://arxiv.org/abs/2306.06342",
+    "pdf_sha256": "2677aec2ba45c43425391afab76f21c244547705e2d2476229541394733edb78"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "1.1 Problem setting: hierarchical sampling",
+    "1.2 Related work",
+    "1.3 Outline",
+    "2 Hierarchical conformal prediction",
+    "2.1 Background: split conformal",
+    "2.2 Proposed method: HCP (Theorem 1)",
+    "2.3 Comparison with Dunn et al. [2022]'s methods (Proposition 1)",
+    "2.4 Simulations (Figure 1, Table 1)",
+    "5 Discussion",
+    "B Additional experimental results: HCP vs conformal prediction (Figure 7)"
+  ],
+  "pages_total": 46,
+  "pages_read": 17,
+  "pages_skimmed": 29,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 26, 30],
+  "figures_total": 9,
+  "figures_inspected": [
+    "Figure 1 top row (K_20_N_2.png), viewed as image",
+    "Figure 1 bottom row (K_100_N_5.png), viewed as image",
+    "Table 1, read from LaTeX source lines 529 to 548"
+  ],
+  "code": {
+    "repo": "https://github.com/rebeccawillett/Distribution-free-inference-with-hierarchical-data",
+    "commit": "8ac427c2ad59fb2073e018bd41a73bcedbc9162b",
+    "license": "MIT",
+    "files_read": [
+      {"path": "Simulation_1.ipynb", "lines": 212},
+      {"path": "README.md", "lines": 10},
+      {"path": "LICENSE", "lines": 21},
+      {"path": "req.tex", "lines": 30, "note": "lines 1 to 30 of 176 read, plus a search for the numpy, scipy and matplotlib pins"}
+    ]
+  },
+  "excluded": [
+    {"path": "Simulation_2.ipynb", "reason": "Section 3 HCP2 simulation, not the reproduced result"},
+    {"path": "lorenz96-experiment/", "reason": "Section 4 L96 application, not the reproduced result"},
+    {"path": "paper pages 16 to 25, 27 to 29, 31 to 46", "reason": "Sections 3, 4, references, appendices A, C, D, E skimmed by heading only; nothing is claimed from them"}
+  ],
+  "open_questions": [
+    "Notebook saved widths exceed Table 1 widths for all 4 of 4 methods (HCP 5.4151 vs 4.5582; Pooling CDFs 4.3578 vs 3.6016; Double Conformal 5.7489 vs 5.4658; Subsampling Once 4.8216 vs 4.5645) while coverage agrees to within 0.004.",
+    "The notebook fits the least-squares model once, before the 500-trial loop, so the training split is fixed across trials; the paper text does not say whether the training groups are redrawn each trial.",
+    "The notebook computes coverage analytically with the normal CDF (sigma = sqrt(2)) rather than the empirical indicator average in equation (8) of the paper.",
+    "In the notebook, Double Conformal and Subsampling Once act on signed residuals and return two-sided quantiles (Double Conformal uses (K+1)alpha/4 for the lower index), while Section 2.3 defines both with the absolute-residual score.",
+    "The notebook only runs K=20, N=2; the K=100, N=5 row needs K_0=K_1=50 and N=5 set by hand.",
+    "Whether the cached arXiv source bundle is the same version (v4) as the PDF was not confirmed."
+  ]
+}

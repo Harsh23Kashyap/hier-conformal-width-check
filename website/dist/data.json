@@ -1,0 +1,1228 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Averaged over 42 independent training draws, HCP mean interval width is 4.7414 plus or minus 0.1070, within 0.25 of Table 1's 4.5582, and the interval excludes the released notebook's 5.4151.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoint.json#/primary/value",
+    "results/extension/endpoint.json#/primary/ci95_half",
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/rerun.json#/matched",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "42",
+    "4.7414",
+    "0.1070",
+    "0.25",
+    "4.5582",
+    "5.4151"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The 95% interval runs from 4.6346 to 4.8481, so it also excludes 4.5582; the mean sits about 0.18 above Table 1.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/methods/HCP/width_mean",
+    "results/extension-validation.json#/recomputed/all/methods/HCP/width_ci95_half"
+   ],
+   "display_values": [
+    "95",
+    "4.6346",
+    "4.8481",
+    "4.5582",
+    "0.18"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The released notebook, replayed at seed 1234 with one fit (intercept 0.353, slope 0.536), reproduced 16 of 16 saved numbers within 0.00005; its HCP width of 5.4151 is 0.86 above Table 1.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/baseline.json#/summary/HCP/width",
+    "results/baseline/baseline.json#/beta",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "1234",
+    "0.353",
+    "0.536",
+    "16",
+    "0.00005",
+    "5.4151",
+    "0.86"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The replay matches Table 1 coverage for 4 of 4 methods within 0.0038.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/baseline.json#/checks"
+   ],
+   "display_values": [
+    "4",
+    "0.0038"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Pooling CDFs mean width is 3.7790 (Table 1 3.6016, notebook 4.3578) and Double Conformal is 5.4866 (Table 1 5.4658, notebook 5.7489); both are supported.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/methods/Pooling CDFs/width_mean",
+    "results/extension-validation.json#/recomputed/all/methods/Double Conformal/width_mean",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3.7790",
+    "3.6016",
+    "4.3578",
+    "5.4866",
+    "5.4658",
+    "5.7489"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Subsampling Once is inconclusive: its mean width of 4.6031 is within 0.25 of both Table 1's 4.5645 and the notebook's 4.8216.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/methods/Subsampling Once/width_mean",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "4.6031",
+    "0.25",
+    "4.5645",
+    "4.8216"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Pooled HCP coverage is 0.8549, inside Theorem 1's band of 0.80 to 0.982, and the corrected between-draw sd of HCP width is 0.327, above the 0.2 threshold.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/methods/HCP/coverage_mean",
+    "results/extension-validation.json#/recomputed/all/methods/HCP/width_sd_between_corrected",
+    "results/extension-validation.json#/recomputed/all/mechanism_check"
+   ],
+   "display_values": [
+    "0.8549",
+    "0.80",
+    "0.982",
+    "0.327",
+    "0.2"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The full Table 1 ordering of coverage and width held in 40 of 42 draws.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/ordering_fraction",
+    "results/extension-validation.json#/checks"
+   ],
+   "display_values": [
+    "40",
+    "42"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Per-draw HCP width ranges from 4.244 to 5.739 (2.5th to 97.5th percentile), so one training draw can land near either reference.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/all/methods/HCP/width_p025",
+    "results/extension-validation.json#/recomputed/all/methods/HCP/width_p975"
+   ],
+   "display_values": [
+    "4.244",
+    "5.739",
+    "2.5",
+    "97.5"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A separate validator passed 17 of 17 checks and rejected 9 of 9 planted corruptions; a clean rerun compared 21691 numbers with 0 differences at 1e-9.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/rerun.json#/numbers_compared",
+    "results/rerun.json#/n_differences"
+   ],
+   "display_values": [
+    "17",
+    "9",
+    "21691",
+    "0",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Claims cover K=20, N=2 only; the K=100, N=5 row of Table 1 is unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "20",
+    "2",
+    "100",
+    "5"
+   ]
+  }
+ ],
+ "draws_source": {
+  "path": "results/extension/draws.json",
+  "sha256": "31755a1205509339563cb9e2124af798aa4972008ceecf23b6e1e09a718c695d"
+ },
+ "methods": [
+  "HCP",
+  "Pooling CDFs",
+  "Double Conformal",
+  "Subsampling Once"
+ ],
+ "draws": [
+  {
+   "seed": 20001,
+   "intercept": 1.7009050900761404,
+   "slope": 0.9685213790166536,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8655936572674813,
+     "width": 4.775250072194473
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7764036307061053,
+     "width": 3.827317289955472
+    },
+    "Double Conformal": {
+     "coverage": 0.908488020215632,
+     "width": 5.344006357667788
+    },
+    "Subsampling Once": {
+     "coverage": 0.8398964974632769,
+     "width": 4.506265118241067
+    }
+   }
+  },
+  {
+   "seed": 20002,
+   "intercept": 0.8084787370545904,
+   "slope": 0.9640979226627422,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8656627983901812,
+     "width": 4.640206424517075
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7782369888720827,
+     "width": 3.7913761713480985
+    },
+    "Double Conformal": {
+     "coverage": 0.8989108445968101,
+     "width": 5.3133028622133205
+    },
+    "Subsampling Once": {
+     "coverage": 0.8293934474067026,
+     "width": 4.489195649351514
+    }
+   }
+  },
+  {
+   "seed": 20003,
+   "intercept": 0.3143924759764957,
+   "slope": 1.1056503910182962,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8753670049524981,
+     "width": 5.448694526560363
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7916078477636316,
+     "width": 4.449081814446725
+    },
+    "Double Conformal": {
+     "coverage": 0.8936708833373309,
+     "width": 5.4285105843181825
+    },
+    "Subsampling Once": {
+     "coverage": 0.8277016330172039,
+     "width": 4.70273259314691
+    }
+   }
+  },
+  {
+   "seed": 20004,
+   "intercept": 1.3286289778565,
+   "slope": 1.000235136401228,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8538839172098845,
+     "width": 4.39415373096473
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7575206479329304,
+     "width": 3.4569488987395647
+    },
+    "Double Conformal": {
+     "coverage": 0.8944300504003709,
+     "width": 5.368368216868988
+    },
+    "Subsampling Once": {
+     "coverage": 0.8346453678708728,
+     "width": 4.645177169085
+    }
+   }
+  },
+  {
+   "seed": 20005,
+   "intercept": 1.0404734009280772,
+   "slope": 1.192396915823497,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8360666756518809,
+     "width": 4.240928715807604
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7346451717763811,
+     "width": 3.3593807522474135
+    },
+    "Double Conformal": {
+     "coverage": 0.8809447918022965,
+     "width": 5.267809666768475
+    },
+    "Subsampling Once": {
+     "coverage": 0.7653978617176255,
+     "width": 4.203574461300916
+    }
+   }
+  },
+  {
+   "seed": 20006,
+   "intercept": 1.3871173867928763,
+   "slope": 1.0617716912879678,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8686430654617072,
+     "width": 4.570572762243806
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7791336072887404,
+     "width": 3.6917262619278883
+    },
+    "Double Conformal": {
+     "coverage": 0.8944973228682384,
+     "width": 5.2599671528947445
+    },
+    "Subsampling Once": {
+     "coverage": 0.8534818586334191,
+     "width": 4.7727269607827685
+    }
+   }
+  },
+  {
+   "seed": 20007,
+   "intercept": 1.5770751219729686,
+   "slope": 1.1508528348141098,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8753805017226425,
+     "width": 4.790484625294812
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7820320431511031,
+     "width": 3.81004107224898
+    },
+    "Double Conformal": {
+     "coverage": 0.9096140559041893,
+     "width": 5.5899295779977205
+    },
+    "Subsampling Once": {
+     "coverage": 0.8268263042523695,
+     "width": 4.636151696347613
+    }
+   }
+  },
+  {
+   "seed": 20008,
+   "intercept": 0.5988341451703445,
+   "slope": 1.6343604897768924,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8376950934784666,
+     "width": 5.119525102966234
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7327737404530857,
+     "width": 4.009828540316088
+    },
+    "Double Conformal": {
+     "coverage": 0.8835084792464423,
+     "width": 6.0092814166852495
+    },
+    "Subsampling Once": {
+     "coverage": 0.8031280483034041,
+     "width": 4.987014045835995
+    }
+   }
+  },
+  {
+   "seed": 20009,
+   "intercept": 0.7203004166793436,
+   "slope": 0.9600831104781371,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8604573101640782,
+     "width": 4.674041563766506
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7582981781167472,
+     "width": 3.664961038023043
+    },
+    "Double Conformal": {
+     "coverage": 0.8946013292521393,
+     "width": 5.226634001775071
+    },
+    "Subsampling Once": {
+     "coverage": 0.8037779371969691,
+     "width": 4.244359588340567
+    }
+   }
+  },
+  {
+   "seed": 20010,
+   "intercept": 1.2956412205802508,
+   "slope": 1.0825008841469774,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8525412773600535,
+     "width": 4.36080752906613
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7474601045890188,
+     "width": 3.423036995235654
+    },
+    "Double Conformal": {
+     "coverage": 0.8984696898271242,
+     "width": 5.321964364791608
+    },
+    "Subsampling Once": {
+     "coverage": 0.8145396066355616,
+     "width": 4.484544288828019
+    }
+   }
+  },
+  {
+   "seed": 20011,
+   "intercept": 1.8600675181256936,
+   "slope": 1.4419684882199801,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8446873851718402,
+     "width": 5.131661667947775
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7580674888456167,
+     "width": 4.1485694728047315
+    },
+    "Double Conformal": {
+     "coverage": 0.9019104599474371,
+     "width": 5.83004873228262
+    },
+    "Subsampling Once": {
+     "coverage": 0.8188238514767425,
+     "width": 4.819094011225929
+    }
+   }
+  },
+  {
+   "seed": 20012,
+   "intercept": 1.925541916259895,
+   "slope": 0.9118424378163961,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8491959338303589,
+     "width": 4.911495339592395
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7633149316983449,
+     "width": 4.016216604625373
+    },
+    "Double Conformal": {
+     "coverage": 0.8995989823626518,
+     "width": 5.3396789836235055
+    },
+    "Subsampling Once": {
+     "coverage": 0.8127265859290737,
+     "width": 4.42048098332403
+    }
+   }
+  },
+  {
+   "seed": 20013,
+   "intercept": 1.3839832466066946,
+   "slope": 1.2653127968872604,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8525759335307206,
+     "width": 4.537293728351835
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7697089044010216,
+     "width": 3.6901892203163067
+    },
+    "Double Conformal": {
+     "coverage": 0.8807137894958926,
+     "width": 5.387221951319025
+    },
+    "Subsampling Once": {
+     "coverage": 0.8026021419536594,
+     "width": 4.539799253567358
+    }
+   }
+  },
+  {
+   "seed": 20014,
+   "intercept": 0.6229989774514846,
+   "slope": 0.06512550001403546,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8264943660230415,
+     "width": 5.746432964460205
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7337911312876838,
+     "width": 4.565393301775028
+    },
+    "Double Conformal": {
+     "coverage": 0.8916748017353108,
+     "width": 6.975771054312706
+    },
+    "Subsampling Once": {
+     "coverage": 0.8164779416176978,
+     "width": 5.885927327529644
+    }
+   }
+  },
+  {
+   "seed": 20015,
+   "intercept": 1.6984398754845746,
+   "slope": 0.9054501072597323,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8586367349281484,
+     "width": 4.715760620328123
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7695505908216062,
+     "width": 3.7963032588224137
+    },
+    "Double Conformal": {
+     "coverage": 0.8937406687917563,
+     "width": 5.305271530908199
+    },
+    "Subsampling Once": {
+     "coverage": 0.8315501561349332,
+     "width": 4.582330898292923
+    }
+   }
+  },
+  {
+   "seed": 20016,
+   "intercept": 1.2006977977480304,
+   "slope": 1.5075921688664249,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8384183298830328,
+     "width": 4.69411438692898
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7438755055279294,
+     "width": 3.7594111883553634
+    },
+    "Double Conformal": {
+     "coverage": 0.8916143062342212,
+     "width": 5.891448220480444
+    },
+    "Subsampling Once": {
+     "coverage": 0.8129108675773292,
+     "width": 4.858255487580644
+    }
+   }
+  },
+  {
+   "seed": 20017,
+   "intercept": 0.8449082037995517,
+   "slope": 0.4687994659156223,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8388753056052248,
+     "width": 4.957786563500335
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7511988368663717,
+     "width": 3.9637949393378342
+    },
+    "Double Conformal": {
+     "coverage": 0.8839689139367184,
+     "width": 5.8422610034514335
+    },
+    "Subsampling Once": {
+     "coverage": 0.7861932851976553,
+     "width": 4.702101975502696
+    }
+   }
+  },
+  {
+   "seed": 20018,
+   "intercept": 1.300909825537384,
+   "slope": 1.1372239533243285,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.862214792240168,
+     "width": 4.468733822723842
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7699996292849067,
+     "width": 3.600157714658062
+    },
+    "Double Conformal": {
+     "coverage": 0.8919560545601886,
+     "width": 5.311150680912481
+    },
+    "Subsampling Once": {
+     "coverage": 0.8252751223342194,
+     "width": 4.519821716656361
+    }
+   }
+  },
+  {
+   "seed": 20019,
+   "intercept": 1.504709610882074,
+   "slope": 0.8717354455395063,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8580747173875237,
+     "width": 4.602780318819535
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7677641200995123,
+     "width": 3.6901211925152175
+    },
+    "Double Conformal": {
+     "coverage": 0.8839691061499338,
+     "width": 5.183275247596022
+    },
+    "Subsampling Once": {
+     "coverage": 0.8178882879808711,
+     "width": 4.484501107410811
+    }
+   }
+  },
+  {
+   "seed": 20020,
+   "intercept": 0.9722070862842365,
+   "slope": 0.7880977497570083,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8614974899038893,
+     "width": 4.541301174767056
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7612465093874089,
+     "width": 3.542254365318999
+    },
+    "Double Conformal": {
+     "coverage": 0.8993272659327937,
+     "width": 5.357648962037393
+    },
+    "Subsampling Once": {
+     "coverage": 0.8489906134748009,
+     "width": 4.7459630169817935
+    }
+   }
+  },
+  {
+   "seed": 20021,
+   "intercept": 0.6823448706683438,
+   "slope": 1.1937517602257577,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8635120771766432,
+     "width": 4.84142360757292
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7478241457229393,
+     "width": 3.7034413548855047
+    },
+    "Double Conformal": {
+     "coverage": 0.8973154556800483,
+     "width": 5.349847771758378
+    },
+    "Subsampling Once": {
+     "coverage": 0.8247138206426479,
+     "width": 4.5205096415906105
+    }
+   }
+  },
+  {
+   "seed": 20022,
+   "intercept": 1.5949264859770447,
+   "slope": 0.7741875092022918,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8511530111402054,
+     "width": 4.622889942957264
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7482157026555973,
+     "width": 3.611062830647953
+    },
+    "Double Conformal": {
+     "coverage": 0.89983095223094,
+     "width": 5.422182105004695
+    },
+    "Subsampling Once": {
+     "coverage": 0.8261096280529759,
+     "width": 4.607673702664817
+    }
+   }
+  },
+  {
+   "seed": 20023,
+   "intercept": 1.2006646685900721,
+   "slope": 1.05098255169032,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8521337981796645,
+     "width": 4.401344944440096
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7615599231590957,
+     "width": 3.492143823937482
+    },
+    "Double Conformal": {
+     "coverage": 0.8843655258653921,
+     "width": 5.222898444584564
+    },
+    "Subsampling Once": {
+     "coverage": 0.8118850774497821,
+     "width": 4.401382786286816
+    }
+   }
+  },
+  {
+   "seed": 20024,
+   "intercept": 0.4250592775583205,
+   "slope": 0.5679422768811553,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8358094169284523,
+     "width": 5.112999216395747
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7327933262490183,
+     "width": 4.036187954846525
+    },
+    "Double Conformal": {
+     "coverage": 0.8909505941925374,
+     "width": 5.665903412822591
+    },
+    "Subsampling Once": {
+     "coverage": 0.7931492690662746,
+     "width": 4.580214697561271
+    }
+   }
+  },
+  {
+   "seed": 20025,
+   "intercept": 0.6287249613758741,
+   "slope": 0.993994174078392,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8803883416913589,
+     "width": 5.010559358578438
+    },
+    "Pooling CDFs": {
+     "coverage": 0.8048977010460386,
+     "width": 4.159736998998171
+    },
+    "Double Conformal": {
+     "coverage": 0.9014450276044085,
+     "width": 5.420654909650746
+    },
+    "Subsampling Once": {
+     "coverage": 0.8209154808135709,
+     "width": 4.527619607196033
+    }
+   }
+  },
+  {
+   "seed": 20026,
+   "intercept": 1.4061146641487376,
+   "slope": 1.480725162332533,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8596428619077462,
+     "width": 5.038634580089046
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7625764249708326,
+     "width": 3.939042682109201
+    },
+    "Double Conformal": {
+     "coverage": 0.8983471714472437,
+     "width": 6.127961518742265
+    },
+    "Subsampling Once": {
+     "coverage": 0.8198701500017127,
+     "width": 5.042225267488854
+    }
+   }
+  },
+  {
+   "seed": 20027,
+   "intercept": 1.1244890487593748,
+   "slope": 0.8829563367886419,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.86221304273792,
+     "width": 4.465825297846868
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7712805705703792,
+     "width": 3.59799215627711
+    },
+    "Double Conformal": {
+     "coverage": 0.9000409327465784,
+     "width": 5.275820459935476
+    },
+    "Subsampling Once": {
+     "coverage": 0.8147236638379802,
+     "width": 4.451334223760121
+    }
+   }
+  },
+  {
+   "seed": 20028,
+   "intercept": 1.2163255825996269,
+   "slope": 0.9028613720998416,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8646882043259516,
+     "width": 4.525230957999074
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7857349873329242,
+     "width": 3.6964398508380425
+    },
+    "Double Conformal": {
+     "coverage": 0.8934640285137049,
+     "width": 5.339883575724342
+    },
+    "Subsampling Once": {
+     "coverage": 0.8046335924859335,
+     "width": 4.379022771587619
+    }
+   }
+  },
+  {
+   "seed": 20029,
+   "intercept": 0.8812679767705456,
+   "slope": 0.9158962261388957,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8588393691429882,
+     "width": 4.6479164415791745
+    },
+    "Pooling CDFs": {
+     "coverage": 0.744496958910008,
+     "width": 3.495952533698975
+    },
+    "Double Conformal": {
+     "coverage": 0.8929369322809798,
+     "width": 5.333938267153724
+    },
+    "Subsampling Once": {
+     "coverage": 0.7797709097035321,
+     "width": 4.085295411333231
+    }
+   }
+  },
+  {
+   "seed": 20030,
+   "intercept": 0.6134777078908857,
+   "slope": 1.0179831802371393,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8580132435818051,
+     "width": 4.739554844562788
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7704535965971104,
+     "width": 3.838543097671797
+    },
+    "Double Conformal": {
+     "coverage": 0.9020289294765353,
+     "width": 5.363257276736417
+    },
+    "Subsampling Once": {
+     "coverage": 0.8382261456403421,
+     "width": 4.594622424071108
+    }
+   }
+  },
+  {
+   "seed": 20031,
+   "intercept": 2.0225326160564285,
+   "slope": 1.0227945601636432,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.864551604588382,
+     "width": 5.207438806613564
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7846215234435082,
+     "width": 4.279525502910721
+    },
+    "Double Conformal": {
+     "coverage": 0.895051066337215,
+     "width": 5.433354852399034
+    },
+    "Subsampling Once": {
+     "coverage": 0.8105563496362285,
+     "width": 4.3953778790438545
+    }
+   }
+  },
+  {
+   "seed": 20032,
+   "intercept": 1.2519653105437571,
+   "slope": 0.7469347676409512,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8640938444758106,
+     "width": 4.601148852916512
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7588033849934775,
+     "width": 3.5779199205019627
+    },
+    "Double Conformal": {
+     "coverage": 0.9083968628096794,
+     "width": 5.678257653416972
+    },
+    "Subsampling Once": {
+     "coverage": 0.8304158566682961,
+     "width": 4.695634373274915
+    }
+   }
+  },
+  {
+   "seed": 20033,
+   "intercept": 0.6167024063395224,
+   "slope": 0.7502219916740108,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8492785101774714,
+     "width": 4.750515183457516
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7544805178315896,
+     "width": 3.7921486986955775
+    },
+    "Double Conformal": {
+     "coverage": 0.8802574838190115,
+     "width": 5.331872972607779
+    },
+    "Subsampling Once": {
+     "coverage": 0.8143654146350405,
+     "width": 4.598673648362508
+    }
+   }
+  },
+  {
+   "seed": 20034,
+   "intercept": 0.49038066668885616,
+   "slope": 0.3504496148281017,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8546191769414154,
+     "width": 5.773953441201263
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7561387084074663,
+     "width": 4.483778956777638
+    },
+    "Double Conformal": {
+     "coverage": 0.9125041336075194,
+     "width": 6.721419179475173
+    },
+    "Subsampling Once": {
+     "coverage": 0.8391605922317652,
+     "width": 5.640051974507214
+    }
+   }
+  },
+  {
+   "seed": 20035,
+   "intercept": 1.2620942864915141,
+   "slope": 1.237829657495067,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8734755735392445,
+     "width": 4.714631961172631
+    },
+    "Pooling CDFs": {
+     "coverage": 0.766786417996642,
+     "width": 3.6405844018700004
+    },
+    "Double Conformal": {
+     "coverage": 0.9034039899392254,
+     "width": 5.670444603329913
+    },
+    "Subsampling Once": {
+     "coverage": 0.8209255569777067,
+     "width": 4.654787300278791
+    }
+   }
+  },
+  {
+   "seed": 20036,
+   "intercept": 1.6673891790190989,
+   "slope": 0.9580336533718613,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8375439567245073,
+     "width": 4.40053230174831
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7481172064000348,
+     "width": 3.5993215354642167
+    },
+    "Double Conformal": {
+     "coverage": 0.8754981184697047,
+     "width": 5.035709196390737
+    },
+    "Subsampling Once": {
+     "coverage": 0.8011487336275397,
+     "width": 4.308831448012317
+    }
+   }
+  },
+  {
+   "seed": 20037,
+   "intercept": 1.1245421772211477,
+   "slope": 1.3430176356268262,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8655204694930413,
+     "width": 4.727753240675527
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7845882006501089,
+     "width": 3.8931995862945716
+    },
+    "Double Conformal": {
+     "coverage": 0.8934558997249205,
+     "width": 5.524574713170564
+    },
+    "Subsampling Once": {
+     "coverage": 0.8300753377953868,
+     "width": 4.766936580961635
+    }
+   }
+  },
+  {
+   "seed": 20038,
+   "intercept": 1.4809869076240292,
+   "slope": 1.085356605048762,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.856943499802394,
+     "width": 4.469633170824755
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7375543739563923,
+     "width": 3.3902319204644233
+    },
+    "Double Conformal": {
+     "coverage": 0.8955121861494102,
+     "width": 5.239609172630087
+    },
+    "Subsampling Once": {
+     "coverage": 0.7967382402533564,
+     "width": 4.157190296959646
+    }
+   }
+  },
+  {
+   "seed": 20039,
+   "intercept": 1.7153661250384864,
+   "slope": 1.0771565499334907,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8420853462095291,
+     "width": 4.5520836584224975
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7286536942850778,
+     "width": 3.5417191971119504
+    },
+    "Double Conformal": {
+     "coverage": 0.8679207527934483,
+     "width": 4.992485353234338
+    },
+    "Subsampling Once": {
+     "coverage": 0.7870974076201136,
+     "width": 4.16816442587886
+    }
+   }
+  },
+  {
+   "seed": 20040,
+   "intercept": 1.1708190712933855,
+   "slope": 0.7320188915924077,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8598275348001809,
+     "width": 4.57502509485929
+    },
+    "Pooling CDFs": {
+     "coverage": 0.759476154440009,
+     "width": 3.5670785043266022
+    },
+    "Double Conformal": {
+     "coverage": 0.888674332732108,
+     "width": 5.4583338964629675
+    },
+    "Subsampling Once": {
+     "coverage": 0.8323392197710274,
+     "width": 4.72232825951711
+    }
+   }
+  },
+  {
+   "seed": 20041,
+   "intercept": 1.125291840852242,
+   "slope": 1.1184980906292081,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8398100390507424,
+     "width": 4.217655538079113
+    },
+    "Pooling CDFs": {
+     "coverage": 0.753967152751796,
+     "width": 3.4536923227783736
+    },
+    "Double Conformal": {
+     "coverage": 0.885682837435286,
+     "width": 5.06241801202009
+    },
+    "Subsampling Once": {
+     "coverage": 0.8117633575153171,
+     "width": 4.347533028481822
+    }
+   }
+  },
+  {
+   "seed": 20042,
+   "intercept": 1.6151380133716091,
+   "slope": 1.242675114784652,
+   "n_trials": 50,
+   "methods": {
+    "HCP": {
+     "coverage": 0.8290238429080579,
+     "width": 4.418727060556541
+    },
+    "Pooling CDFs": {
+     "coverage": 0.7496661200478337,
+     "width": 3.672129917451149
+    },
+    "Double Conformal": {
+     "coverage": 0.8927868315788916,
+     "width": 5.2121747656695945
+    },
+    "Subsampling Once": {
+     "coverage": 0.8123300479435666,
+     "width": 4.4543249692497495
+    }
+   }
+  }
+ ],
+ "references": {
+  "table1": {
+   "HCP": "4.5582",
+   "Pooling CDFs": "3.6016",
+   "Double Conformal": "5.4658",
+   "Subsampling Once": "4.5645"
+  },
+  "notebook": {
+   "HCP": "5.4151",
+   "Pooling CDFs": "4.3578",
+   "Double Conformal": "5.7489",
+   "Subsampling Once": "4.8216"
+  },
+  "ours": {
+   "HCP": "4.7414",
+   "Pooling CDFs": "3.7790",
+   "Double Conformal": "5.4866",
+   "Subsampling Once": "4.6031"
+  }
+ },
+ "band": {
+  "low": "4.6346",
+  "high": "4.8481"
+ },
+ "data_sha256": "8635ccf065135146614063858293fe667338b33d48a4743d05a646c249ab1ec6"
+}

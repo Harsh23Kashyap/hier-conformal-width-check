@@ -1,0 +1,10 @@
+{
+ "slug": "study-017",
+ "institution": "University of Chicago",
+ "area": "distribution-free inference and conformal prediction for hierarchical data",
+ "accent": "#169c78",
+ "type_pairing": "Charter headings and text / ui-monospace widths, seeds and fit coefficients",
+ "archetype": "finding beside a width ruler with the two published references, then a draw bench: seed rail, one width strip of 42 draws, a four-method table for the chosen draw, export",
+ "signature": "width ruler: each of 42 training draws a tick on one interval-width axis, with Table 1 and the released notebook as two labelled posts and the 95% band of the mean between them",
+ "motion": "user-started finite stepping through the 42 draws in seed order, one tick lit per step, pause and reset; no entrance motion"
+}

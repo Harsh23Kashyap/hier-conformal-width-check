@@ -1,0 +1,61 @@
+{
+ "R": 42,
+ "n_trial": 50,
+ "methods": {
+  "HCP": {
+   "width_mean": 4.741369122460732,
+   "width_ci95_half": 0.10696804155612874,
+   "width_sd_between_observed": 0.3536898675213198,
+   "width_sd_between_corrected": 0.32669050308415637,
+   "width_p025": 4.243925686139066,
+   "width_p975": 5.738989503512711,
+   "coverage_mean": 0.854884025135389,
+   "coverage_ci95_half": 0.003926131736656769,
+   "verdict": "supported"
+  },
+  "Pooling CDFs": {
+   "width_mean": 3.778999615275624,
+   "width_ci95_half": 0.08937877948102446,
+   "width_sd_between_observed": 0.2955309662023962,
+   "width_sd_between_corrected": 0.2726244380033418,
+   "width_p025": 3.3910520473337042,
+   "width_p975": 4.482911528219365,
+   "coverage_mean": 0.7604599143163835,
+   "coverage_ci95_half": 0.00531153807263803,
+   "verdict": "supported"
+  },
+  "Double Conformal": {
+   "width_mean": 5.4865845876625094,
+   "width_ci95_half": 0.11956389960542108,
+   "width_sd_between_observed": 0.3953380766495938,
+   "width_sd_between_corrected": 0.3621447527873528,
+   "width_p025": 5.036376916781471,
+   "width_p975": 6.7065827379568494,
+   "coverage_mean": 0.8937019014769586,
+   "coverage_ci95_half": 0.0028208470880467613,
+   "verdict": "supported"
+  },
+  "Subsampling Once": {
+   "width_mean": 4.6030893349381286,
+   "width_ci95_half": 0.10218874498303425,
+   "width_sd_between_observed": 0.3378871216993735,
+   "width_sd_between_corrected": 0.2920648314791938,
+   "width_p025": 4.157464650182627,
+   "width_p975": 5.625106306831756,
+   "coverage_mean": 0.8165033635367736,
+   "coverage_ci95_half": 0.005499758311576284,
+   "verdict": "inconclusive"
+  }
+ },
+ "primary": {
+  "endpoint": "HCP mean width over R training draws",
+  "value": 4.741369122460732,
+  "ci95_half": 0.10696804155612874,
+  "verdict": "supported"
+ },
+ "mechanism_check": {
+  "hcp_pooled_coverage_in_band": true,
+  "hcp_width_between_sd_corrected_at_least_0.2": true
+ },
+ "ordering_fraction": 0.9523809523809523
+}

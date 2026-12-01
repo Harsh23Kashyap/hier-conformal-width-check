@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-017-prefs"],
+  "steps": [
+    {"name": "choose seed 20010", "actions": [{"select": ["#seed", "9"]}], "expect": [{"text": ["#result", "Seed 20010: HCP width \\d\\.\\d{4} over 50 calibration trials"]}, {"count": ["tbody tr", 4]}]},
+    {"name": "next draw", "actions": [{"click": "#next"}], "expect": [{"text": ["#result", "Seed 20011"]}]},
+    {"name": "reset to first draw", "actions": [{"click": "#reset"}], "expect": [{"text": ["#result", "Seed 20001"]}]},
+    {"name": "open the extension", "actions": [{"click": "details:nth-of-type(3) > summary"}], "expect": [{"visible": "details[open] [data-claim=C8]"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#seed", "4"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

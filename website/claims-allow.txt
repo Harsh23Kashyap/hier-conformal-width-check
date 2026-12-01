@@ -1,0 +1,6 @@
+# Structural numbers that are not results: trial counts per draw, seed range, arXiv id, page code.
+50
+20001
+20042
+2306.06342
+404
