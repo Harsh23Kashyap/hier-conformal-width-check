@@ -10,6 +10,5 @@ Checked 2026-12-01.
 | UChicago CS people page | https://cs.uchicago.edu/people/rebecca-willett/ | Read 2026-12-01 | Not applicable | Title, department, email (PROFILE.md) |
 | Willett group site | https://willett.psd.uchicago.edu/ | Read 2026-12-01 | Not applicable | Title, appointments, email (PROFILE.md) |
 | Graduate studies page | https://willett.psd.uchicago.edu/graduate-studies/ | Read 2026-12-01 | Not applicable | Admissions guidance for applicants (PROFILE.md) |
-| Harsh's tracker row and screen file | tracker/professor-tracker.json, tracker/screen/rebecca-willett-uchicago.json | Read 2026-12-01 | Private | Contact state, workbook candidate paper, candidate list pointer |
 
 Data: the reproduced simulation generates its own synthetic data in code; there is no external dataset.
